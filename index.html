@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IAM Assets | Illuminated Asset Management</title>
+  <meta name="description" content="Veteran-owned asset verification, inspection, audit, and consulting services headquartered in Kentucky with nationwide coverage." />
+  <style>
+    :root {
+      --bg: #05070b;
+      --bg-soft: #0a0f19;
+      --panel: rgba(10, 16, 28, 0.8);
+      --line: rgba(114, 224, 255, 0.18);
+      --text: #e9f7ff;
+      --muted: #9fb9c8;
+      --blue: #59d6ff;
+      --blue-strong: #21b9ff;
+      --glow: 0 0 20px rgba(33, 185, 255, 0.28);
+      --max: 1180px;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(33, 185, 255, 0.16), transparent 28%),
+        radial-gradient(circle at left center, rgba(89, 214, 255, 0.08), transparent 22%),
+        linear-gradient(180deg, #05070b 0%, #060912 55%, #04060a 100%);
+      color: var(--text);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(5, 7, 11, 0.72);
+      border-bottom: 1px solid rgba(114, 224, 255, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 78px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, rgba(89,214,255,0.1), rgba(33,185,255,0.03));
+      border: 1px solid rgba(114, 224, 255, 0.18);
+      box-shadow: var(--glow);
+      flex: 0 0 auto;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-text span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid rgba(114, 224, 255, 0.22);
+      transition: 180ms ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, rgba(33,185,255,0.98), rgba(17,137,212,0.95));
+      color: #041019;
+      box-shadow: 0 10px 30px rgba(33, 185, 255, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(7, 13, 22, 0.7);
+      color: var(--text);
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 84px 0 46px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(114, 224, 255, 0.18);
+      color: var(--muted);
+      background: rgba(8, 14, 24, 0.72);
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 5vw, 4.4rem);
+      line-height: 1.03;
+      margin: 0 0 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.75;
+      max-width: 700px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .hero-point {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(8, 14, 24, 0.74);
+      border: 1px solid rgba(114, 224, 255, 0.12);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .hero-visual {
+      min-height: 520px;
+      border-radius: 28px;
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(9, 15, 28, 0.85), rgba(6, 10, 18, 0.96)),
+        radial-gradient(circle at center, rgba(33,185,255,0.16), transparent 42%);
+      border: 1px solid rgba(114, 224, 255, 0.14);
+      box-shadow: inset 0 0 80px rgba(33, 185, 255, 0.04), 0 30px 80px rgba(0, 0, 0, 0.34);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .scan-wrap {
+      position: relative;
+      width: min(88%, 470px);
+      aspect-ratio: 1 / 1;
+    }
+
+    .scan-hex,
+    .scan-hex-inner {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(25% 6%, 75% 6%, 94% 50%, 75% 94%, 25% 94%, 6% 50%);
+      border: 2px solid rgba(89, 214, 255, 0.85);
+      box-shadow: 0 0 18px rgba(89, 214, 255, 0.45), inset 0 0 18px rgba(89, 214, 255, 0.18);
+    }
+
+    .scan-hex-inner {
+      inset: 17%;
+      border-width: 1.5px;
+    }
+
+    .scan-lines {
+      position: absolute;
+      inset: 18%;
+      overflow: hidden;
+      clip-path: polygon(25% 6%, 75% 6%, 94% 50%, 75% 94%, 25% 94%, 6% 50%);
+      background:
+        repeating-linear-gradient(
+          180deg,
+          rgba(89, 214, 255, 0.22) 0,
+          rgba(89, 214, 255, 0.22) 2px,
+          rgba(89, 214, 255, 0.02) 2px,
+          rgba(89, 214, 255, 0.02) 18px
+        );
+      box-shadow: inset 0 0 22px rgba(89, 214, 255, 0.14);
+    }
+
+    .scan-sweep {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      height: 74px;
+      top: 12%;
+      background: linear-gradient(180deg, rgba(89,214,255,0), rgba(89,214,255,0.28), rgba(89,214,255,0));
+      filter: blur(8px);
+      animation: sweep 3.8s ease-in-out infinite;
+    }
+
+    @keyframes sweep {
+      0%, 100% { transform: translateY(0); opacity: 0.55; }
+      50% { transform: translateY(270px); opacity: 1; }
+    }
+
+    .scan-node {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #d6f6ff;
+      box-shadow: 0 0 20px rgba(89, 214, 255, 0.85);
+    }
+
+    .n1 { top: 6%; left: 25%; }
+    .n2 { top: 6%; right: 25%; }
+    .n3 { top: 50%; right: 6%; transform: translateY(-50%); }
+    .n4 { bottom: 6%; right: 25%; }
+    .n5 { bottom: 6%; left: 25%; }
+    .n6 { top: 50%; left: 6%; transform: translateY(-50%); }
+
+    section {
+      padding: 32px 0 24px;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 640px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .grid-4,
+    .grid-3 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card {
+      background: linear-gradient(180deg, rgba(9, 15, 24, 0.88), rgba(7, 11, 18, 0.96));
+      border: 1px solid rgba(114, 224, 255, 0.12);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: inset 0 0 30px rgba(33, 185, 255, 0.02);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.72;
+      font-size: 0.96rem;
+    }
+
+    .kpi {
+      padding: 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(114, 224, 255, 0.12);
+      background: rgba(8, 13, 22, 0.74);
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 1.8rem;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .kpi span {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .process {
+      counter-reset: item;
+    }
+
+    .process .card {
+      position: relative;
+      padding-top: 56px;
+    }
+
+    .process .card::before {
+      counter-increment: item;
+      content: counter(item);
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(89,214,255,0.12);
+      color: var(--blue);
+      border: 1px solid rgba(89,214,255,0.26);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: rgba(8, 14, 24, 0.72);
+      border: 1px solid rgba(114, 224, 255, 0.1);
+      color: var(--muted);
+    }
+
+    .contact-item strong { color: var(--text); }
+
+    footer {
+      padding: 28px 0 54px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 1040px) {
+      .hero-grid,
+      .contact-box,
+      .grid-4,
+      .grid-3 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-visual { min-height: 440px; }
+    }
+
+    @media (max-width: 760px) {
+      .nav { min-height: auto; padding: 16px 0; align-items: flex-start; }
+      .nav, .brand { flex-direction: column; align-items: flex-start; }
+      .nav-links { justify-content: flex-start; }
+      .hero { padding-top: 42px; }
+      .hero-grid,
+      .contact-box,
+      .grid-4,
+      .grid-3,
+      .hero-points {
+        grid-template-columns: 1fr;
+      }
+      .hero-visual { min-height: 360px; }
+      .contact-item { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 8L84 29V71L50 92L16 71V29L50 8Z" stroke="#72E0FF" stroke-width="4"/>
+            <path d="M50 24L70 36V60L50 72L30 60V36L50 24Z" stroke="#72E0FF" stroke-width="3"/>
+            <path d="M35 44H65M33 50H67M36 56H64" stroke="#72E0FF" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>IAM ASSETS</strong>
+          <span>Illuminated Asset Management</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#industries">Industries</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-secondary" href="mailto:IamBoJamison@gmail.com">Email</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Veteran Owned • Headquartered in Kentucky • Nationwide Service Coverage</div>
+          <h1>Professional Asset Verification and Inspection Services</h1>
+          <p class="lead">
+            IAM Assets provides inspection, audit, asset verification, and consulting services for banks, lenders, insurers, and equipment finance firms. Built on disciplined inspection standards and direct nationwide service coverage.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Request an Inspection</a>
+            <a class="btn btn-secondary" href="tel:12703926373">Call (270) 392-6373</a>
+          </div>
+          <div class="hero-points">
+            <div class="hero-point">Inspection discipline rooted in United States Air Force munitions inspection service beginning in 1997.</div>
+            <div class="hero-point">Over a decade of professional civilian asset inspection and verification experience.</div>
+            <div class="hero-point">Direct travel-based inspection capability across the United States, with international travel available when required.</div>
+            <div class="hero-point">Focused on credibility, documentation quality, and reliable reporting for institutional clients.</div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="scan-wrap">
+            <div class="scan-hex"></div>
+            <div class="scan-hex-inner"></div>
+            <div class="scan-lines"></div>
+            <div class="scan-sweep"></div>
+            <div class="scan-node n1"></div>
+            <div class="scan-node n2"></div>
+            <div class="scan-node n3"></div>
+            <div class="scan-node n4"></div>
+            <div class="scan-node n5"></div>
+            <div class="scan-node n6"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container grid-4">
+        <div class="kpi"><strong>Veteran Owned</strong><span>Founded and led by a U.S. Air Force veteran with a disciplined inspection background.</span></div>
+        <div class="kpi"><strong>Nationwide</strong><span>Based in Kentucky and available to travel anywhere in the United States.</span></div>
+        <div class="kpi"><strong>Institutional Focus</strong><span>Built for banks, lenders, insurers, and equipment finance firms rather than individual property clients.</span></div>
+        <div class="kpi"><strong>Reporting Ready</strong><span>Structured documentation and verification details designed for professional client use.</span></div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Core Services</h2>
+          </div>
+          <p>
+            IAM Assets delivers field verification and reporting support for organizations that require accurate asset visibility, collateral confirmation, and dependable documentation.
+          </p>
+        </div>
+        <div class="grid-4">
+          <article class="card">
+            <h3>Inspection Services</h3>
+            <p>On-site physical inspections to verify condition, location, identification, and operating status of assets tied to financing, insurance, or internal review.</p>
+          </article>
+          <article class="card">
+            <h3>Asset Verification</h3>
+            <p>Confirmation of asset existence, serial numbers, identifying details, and visual evidence to support collateral verification and portfolio oversight.</p>
+          </article>
+          <article class="card">
+            <h3>Audits</h3>
+            <p>Professional field review and documentation support for audit workflows, compliance checks, and recurring verification requirements.</p>
+          </article>
+          <article class="card">
+            <h3>Consulting</h3>
+            <p>Practical guidance for asset inspection planning, verification strategies, reporting standards, and process improvement.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="industries">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Industries Served</h2>
+          </div>
+          <p>
+            Our services are structured for commercial and institutional clients who need dependable field verification backed by professionalism and clear communication.
+          </p>
+        </div>
+        <div class="grid-4">
+          <article class="card"><h3>Banks</h3><p>Verification and inspection support for collateral review, lending oversight, and asset-based financing programs.</p></article>
+          <article class="card"><h3>Lenders</h3><p>Field validation of financed assets to support risk management, compliance, and internal reporting requirements.</p></article>
+          <article class="card"><h3>Insurance Companies</h3><p>Inspection documentation that helps support underwriting, claims review, and asset condition visibility.</p></article>
+          <article class="card"><h3>Equipment Finance Firms</h3><p>Asset confirmation and reporting for leased, financed, or inventory-based equipment portfolios.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Our Process</h2>
+          </div>
+          <p>
+            The workflow is designed to be straightforward for clients while producing complete, usable inspection results.
+          </p>
+        </div>
+        <div class="grid-4 process">
+          <article class="card"><h3>Request</h3><p>Submit an inspection need by phone, email, or form with asset type, location, timeline, and any special requirements.</p></article>
+          <article class="card"><h3>Inspect</h3><p>An on-site visit is conducted to verify existence, review visible condition, capture identifying data, and document findings.</p></article>
+          <article class="card"><h3>Verify</h3><p>Inspection details are reviewed and organized with supporting photos, serial data, and any relevant notes for client use.</p></article>
+          <article class="card"><h3>Report</h3><p>Clients receive a structured report package with clear findings and professionally presented documentation.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-box">
+        <div class="card">
+          <div class="section-head" style="margin-bottom:0;">
+            <div>
+              <h2>Request an Inspection</h2>
+            </div>
+            <p>
+              Reach out by phone or email to start a request. A dedicated company email and client portal can be added as the business expands.
+            </p>
+          </div>
+          <div class="contact-list">
+            <div class="contact-item"><strong>Phone</strong><span><a href="tel:12703926373">(270) 392-6373</a></span></div>
+            <div class="contact-item"><strong>Email</strong><span><a href="mailto:IamBoJamison@gmail.com">IamBoJamison@gmail.com</a></span></div>
+            <div class="contact-item"><strong>Headquarters</strong><span>Kentucky, United States</span></div>
+            <div class="contact-item"><strong>Coverage</strong><span>Nationwide service coverage with international travel available when required</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0; font-size:1.25rem;">Why IAM Assets</h3>
+          <p style="margin-bottom:18px; color:var(--muted); line-height:1.75;">
+            IAM Assets is built to deliver disciplined field verification, clear reporting, and direct accountability. The firm is positioned for clients who need reliable inspection work presented with professional credibility.
+          </p>
+          <a class="btn btn-primary" href="mailto:IamBoJamison@gmail.com?subject=Inspection%20Request%20for%20IAM%20Assets">Start by Email</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 IAM Assets | Illuminated Asset Management. Veteran owned. Headquartered in Kentucky. Serving clients nationwide.
+    </div>
+  </footer>
+</body>
+</html>
